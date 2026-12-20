@@ -8,10 +8,10 @@ These make you sound like you're in the conversation. Learn them as sounds first
 |---|---|---|
 | **allora** | so, well then | Starts everything. *Allora, cosa facciamo?* |
 | **dai** | come on / oh come on | Encouraging or disbelieving. *Dai, andiamo!* |
-| **boh** | dunno (with a shrug) | The national answer. *Dov'è Marco? — Boh.* |
+| **boh** | dunno (with a shrug) | The national answer. *Dov'è Marco? → Boh.* |
 | **cioè** | I mean, that is | *È bravo, cioè, bravissimo.* |
 | **tipo** | like | *Era tipo mezzanotte.* |
-| **insomma** | in short / so-so | *Com'è andata? — Insomma...* (so-so) |
+| **insomma** | in short / so-so | *Com'è andata? → Insomma...* (so-so) |
 | **ecco** | there you go, right | *Ecco, hai capito.* |
 | **beh / mah** | well / hmm | *Beh, dipende.* · *Mah, non so.* |
 | **comunque** | anyway | *Comunque, ci vediamo domani.* |

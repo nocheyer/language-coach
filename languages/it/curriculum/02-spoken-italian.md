@@ -15,7 +15,7 @@ No special word order: **Hai fame?** (rising voice) vs **Hai fame.** Add **no?**
 | Spoken | Means | Example |
 |---|---|---|
 | **c'è / ci sono** | there is / there are | *C'è un bar qui vicino?* |
-| **ce l'ho / ce l'hai?** | I have it / do you have it? | *Hai le chiavi? — Sì, ce l'ho.* |
+| **ce l'ho / ce l'hai?** | I have it / do you have it? | *Hai le chiavi? → Sì, ce l'ho.* |
 | **ci vediamo** | see you | *Ci vediamo dopo!* |
 | **ci vuole / ci vogliono** | it takes | *Ci vogliono dieci minuti.* |
 | **mi sa che** | I think, I guess | *Mi sa che piove.* |
