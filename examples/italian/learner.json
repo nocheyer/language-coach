@@ -1,0 +1,24 @@
+{
+  "id": "alex",
+  "name": "Alex",
+  "language": "it",
+  "native_language": "English",
+  "native_language_code": "en",
+  "dialect": "standard",
+  "level": "A1",
+  "program_start": "",
+  "goals": "Order, ask for directions and chat with people on a two-week trip around Italy this summer.",
+  "learner_voice": "lorenzo",
+  "native_voice": "bIHbv24MWmeRgasZH58o",
+  "partner": {
+    "name": "Giulia",
+    "persona": "30 anni, di Bologna",
+    "agent_id": ""
+  },
+  "trip": null,
+  "daily_episode": true,
+  "pause_after_quiet_days": 7,
+  "drill_size": 10,
+  "max_new_per_day": 5,
+  "shadow_tempo": 0.85
+}

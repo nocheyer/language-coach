@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* Light theme: paper, espresso, vermilion. The components use Tailwind's zinc/blue/green utilities and the palette is
+   remapped here: zinc runs from espresso (100) to white cards (900), blue is the accent (vermilion), green is basil.
+   To restyle the whole app, change these colors. */
+:root {
+  --background: #F5EEE3;
+  --foreground: #1B1714;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
+}
+
+@theme {
+  --color-zinc-100: #1B1714;
+  --color-zinc-200: #2B231E;
+  --color-zinc-300: #4A3F37;
+  --color-zinc-400: #6B5D52;
+  --color-zinc-500: #8C7D70;
+  --color-zinc-600: #C9BBAA;
+  --color-zinc-700: #E0D4C3;
+  --color-zinc-800: #EDE4D6;
+  --color-zinc-900: #FFFFFF;
+  --color-zinc-950: #F5EEE3;
+  --color-blue-200: #9E3415;
+  --color-blue-300: #C2441F;
+  --color-blue-400: #D24B25;
+  --color-blue-500: #E4572E;
+  --color-blue-600: #E4572E;
+  --color-blue-700: #C2441F;
+  --color-red-300: #B42318;
+  --color-red-400: #B42318;
+  --color-red-500: #D92D20;
+  --color-red-600: #C8321F;
+  --color-green-300: #3E6B3A;
+  --color-green-500: #4E8A48;
+  --color-green-600: #3E6B3A;
+  --color-amber-300: #A15C07;
+  --color-amber-500: #F0A030;
+  --color-orange-300: #B54708;
+  --color-orange-500: #F08A3C;
+}
+
+h1, h2, .font-display { font-family: var(--font-fraunces), Georgia, serif; letter-spacing: -0.01em; }
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Lesson and answer markdown */
+.prose-lesson h1 { font-size: 1.35rem; font-weight: 700; margin: 0 0 0.75rem; }
+.prose-lesson h2 { font-size: 1.15rem; font-weight: 600; margin: 1.4rem 0 0.5rem; color: #C2441F; }
+.prose-lesson h3 { font-size: 1rem; font-weight: 600; margin: 1rem 0 0.4rem; }
+.prose-lesson p { margin: 0.5rem 0; line-height: 1.55; }
+.prose-lesson ul, .prose-lesson ol { margin: 0.5rem 0 0.5rem 1.2rem; }
+.prose-lesson ul { list-style: disc; }
+.prose-lesson ol { list-style: decimal; }
+.prose-lesson li { margin: 0.25rem 0; line-height: 1.5; }
+.prose-lesson strong { color: #1B1714; }
+.prose-lesson em { color: #4A3F37; }
+.prose-lesson blockquote { border-left: 3px solid #E4572E; padding: 0.25rem 0 0.25rem 0.75rem; margin: 0.75rem 0; color: #4A3F37; }
+.prose-lesson code { background: #EDE4D6; padding: 0.05rem 0.3rem; border-radius: 0.25rem; font-size: 0.85em; }
+.prose-lesson table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.9rem; display: block; overflow-x: auto; }
+.prose-lesson th { text-align: left; color: #6B5D52; font-weight: 500; border-bottom: 1px solid #E0D4C3; padding: 0.35rem 0.5rem 0.35rem 0; }
+.prose-lesson td { border-bottom: 1px solid #EDE4D6; padding: 0.4rem 0.5rem 0.4rem 0; vertical-align: top; }
+.prose-lesson a { color: #C2441F; text-decoration: underline; }

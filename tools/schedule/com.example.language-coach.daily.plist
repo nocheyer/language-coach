@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Makes the daily episode every morning at 6:30 on a Mac.
+  1. Replace /PATH/TO/language-coach with the folder you cloned (3 places), and /PATH/TO/python3 with the output of
+     `which python3` (the Python where you ran `pip install -r tools/requirements.txt`).
+  2. Copy this file to ~/Library/LaunchAgents/ and load it:
+       cp tools/schedule/com.example.language-coach.daily.plist ~/Library/LaunchAgents/
+       launchctl load ~/Library/LaunchAgents/com.example.language-coach.daily.plist
+  3. Test it now instead of waiting for 6:30:
+       launchctl start com.example.language-coach.daily
+  The Mac has to be awake (or set to wake) at 6:30. Logs go to tools/schedule/daily.log.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.language-coach.daily</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/PATH/TO/python3</string>
+    <string>/PATH/TO/language-coach/tools/daily.py</string>
+  </array>
+  <key>WorkingDirectory</key><string>/PATH/TO/language-coach</string>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>6</integer>
+    <key>Minute</key><integer>30</integer>
+  </dict>
+  <key>StandardOutPath</key><string>/PATH/TO/language-coach/tools/schedule/daily.log</string>
+  <key>StandardErrorPath</key><string>/PATH/TO/language-coach/tools/schedule/daily.log</string>
+</dict>
+</plist>

@@ -1,0 +1,24 @@
+{
+  "id": "sam",
+  "name": "Sam",
+  "language": "fr",
+  "native_language": "English",
+  "native_language_code": "en",
+  "dialect": "france",
+  "level": "A2",
+  "program_start": "",
+  "goals": "Hold a relaxed conversation in French on a trip to Paris next spring, and understand people when they talk fast.",
+  "learner_voice": "maxime",
+  "native_voice": "bIHbv24MWmeRgasZH58o",
+  "partner": {
+    "name": "Camille",
+    "persona": "32 ans, parisienne",
+    "agent_id": ""
+  },
+  "trip": null,
+  "daily_episode": true,
+  "pause_after_quiet_days": 7,
+  "drill_size": 12,
+  "max_new_per_day": 6,
+  "shadow_tempo": 0.9
+}

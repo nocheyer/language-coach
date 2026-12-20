@@ -1,0 +1,9 @@
+// Copy to Config.xcconfig (gitignored) and fill in, or run scripts/write-config.sh.
+// DEVELOPMENT_TEAM: your Apple Developer team id (developer.apple.com > Account > Membership details).
+// PRODUCT_BUNDLE_IDENTIFIER: a reverse-domain id you own, e.g. com.yourname.languagecoach.
+// COACH_HOST: your deployed site without https://, e.g. your-app.vercel.app.
+// APP_DISPLAY_NAME: the name under the icon on the home screen.
+DEVELOPMENT_TEAM =
+PRODUCT_BUNDLE_IDENTIFIER = com.example.languagecoach
+COACH_HOST = your-app.vercel.app
+APP_DISPLAY_NAME = Coach

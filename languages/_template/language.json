@@ -1,0 +1,246 @@
+{
+  "code": "xx",
+  "name": "TODO: the language in English, e.g. Spanish",
+  "locale": "TODO: e.g. es-ES or es-MX",
+  "native_speaker": "TODO: who the coach calls a native, e.g. a Madrileño, a Mexican",
+  "memo_length": "60 to 90 seconds",
+  "ui": {
+    "appLabel": "TODO: the language's name in the language, e.g. Español",
+    "chapters": [
+      "TODO: 1 · Listen",
+      "TODO: 2 · Repeat",
+      "TODO: 3 · Phrases"
+    ],
+    "hello": "TODO: Hi {name}!",
+    "week": "TODO: Week",
+    "tabs": {
+      "today": "TODO: Today",
+      "talk": "TODO: Talk",
+      "drill": "TODO: Phrases",
+      "feedback": "TODO: Feedback",
+      "learn": "TODO: Lessons"
+    },
+    "blocks": {
+      "listen": "TODO: Listen",
+      "talk": "TODO: Talk",
+      "drill": "TODO: Phrases",
+      "memo": "TODO: Memo"
+    },
+    "call": "TODO: Call {partner}",
+    "talkTitle": "TODO: Talk with {partner}",
+    "partnerSpeaking": "TODO: {partner} is talking…",
+    "yourTurn": "TODO: Your turn!",
+    "connecting": "TODO: Connecting…",
+    "preparing": "TODO: {partner} is writing your recap…",
+    "stuckHint": "Stuck? Say « <'in English' in the language> ». Say « <'recap' in the language> » or hang up to get your recap. (English sentence, keep the quoted words in the language)",
+    "record": "TODO: Record my answer",
+    "redo": "TODO: Redo",
+    "send": "TODO: Send",
+    "partnerListening": "TODO: {partner} is listening… (about 20 seconds)",
+    "retry": "TODO: Try again",
+    "drillNew": "TODO: New",
+    "drillReview": "TODO: Review",
+    "sayIt": "say it in <language> (English is fine here)",
+    "listen": "TODO: Listen",
+    "missed": "TODO: Missed",
+    "knewIt": "TODO: I knew it",
+    "wellDone": "TODO: Well done!",
+    "nothingDue": "TODO: Nothing to review!",
+    "practiceWith": "TODO: Use them with {partner}",
+    "feedbackTitle": "TODO: Feedback",
+    "didWell": "TODO: Did well",
+    "corrections": "TODO: Corrections",
+    "pronunciation": "TODO: Pronunciation",
+    "fluency": "TODO: Fluency",
+    "you": "TODO: You",
+    "learnTitle": "TODO: Lessons",
+    "level": "TODO: level",
+    "previousEpisodes": "TODO: Previous episodes",
+    "steal": "TODO: Steal these",
+    "yourTurnPrompt": "TODO: Your turn",
+    "logout": "TODO: Log out",
+    "askPlaceholder": "TODO: « a slang word » ? How do I say “I'm running late”?"
+  },
+  "registers": {
+    "familiar": "TODO: short label for casual words",
+    "slang": "TODO: label for very informal words",
+    "vulgar": "TODO: label for vulgar words"
+  },
+  "episode_scene_line": " TODO: in the language: Scene of the episode: {scene}. Question of the day: {prompt}",
+  "no_errors_yet": "TODO: 'none yet' in the language",
+  "scenarios": [
+    {
+      "id": "free",
+      "label": "TODO: Free chat",
+      "brief": "TODO (in the language): a free chat between friends about their day, travels, plans, opinions.",
+      "opening": "TODO: Hi {name}! How are you? What's new?"
+    },
+    {
+      "id": "episode",
+      "label": "TODO: Today's episode",
+      "brief": "TODO: talk about today's episode scene, replay it together, then ask the question of the day.",
+      "opening": "TODO: Hey! Did you listen to today's episode? What did you think?"
+    },
+    {
+      "id": "cafe",
+      "label": "TODO: Café",
+      "brief": "TODO: you play the server in a café (formal), then a friend who joins {name} (informal).",
+      "opening": "TODO: Hello! A table outside? What can I get you?"
+    },
+    {
+      "id": "resto",
+      "label": "TODO: Restaurant",
+      "brief": "TODO: you play a waiter: booking, the menu, ordering, the bill. Add a small complication.",
+      "opening": "TODO: Good evening! Do you have a reservation?"
+    },
+    {
+      "id": "party",
+      "label": "TODO: Drinks with friends",
+      "brief": "TODO: you play someone who knows {partner} at a party and doesn't know {name}. Small talk, lots of slang.",
+      "opening": "TODO: Hi! How do you know {partner}? I'm ... What are you drinking?"
+    },
+    {
+      "id": "taxi",
+      "label": "TODO: Taxi",
+      "brief": "TODO: you play a chatty driver. The route, traffic, local tips.",
+      "opening": "TODO: Hello! Where to?"
+    },
+    {
+      "id": "hotel",
+      "label": "TODO: Hotel problem",
+      "brief": "TODO: you play the hotel front desk. {name} has a problem (room, AC, booking) and has to sort it out.",
+      "opening": "TODO: Hello, welcome! What name is the booking under?"
+    },
+    {
+      "id": "work",
+      "label": "TODO: Networking",
+      "brief": "TODO: you meet {name} at a coffee break at a work event. Ask about their job, talk about yours.",
+      "opening": "TODO: Hi! Are you here for the conference? What do you do?"
+    },
+    {
+      "id": "story",
+      "label": "TODO: Tell me a story",
+      "brief": "TODO: get {name} to tell a true story in the past tense (a trip, a disaster, something funny). Ask follow-up questions.",
+      "opening": "TODO: Okay, I want a story. Tell me about your worst travel memory!"
+    },
+    {
+      "id": "debate",
+      "label": "TODO: Debate",
+      "brief": "TODO: pick a light topic and take the opposite view so {name} has to argue.",
+      "opening": "TODO: I've got a debate for you: ..."
+    }
+  ],
+  "week_plan": [
+    {
+      "focus": "TODO: week 1 focus, in the language (copy the shape of ../fr or ../it)",
+      "scenes": [
+        "TODO: a scene",
+        "TODO: another scene"
+      ]
+    },
+    {
+      "focus": "TODO: week 2 focus, in the language (copy the shape of ../fr or ../it)",
+      "scenes": [
+        "TODO: a scene",
+        "TODO: another scene"
+      ]
+    },
+    {
+      "focus": "TODO: week 3 focus, in the language (copy the shape of ../fr or ../it)",
+      "scenes": [
+        "TODO: a scene",
+        "TODO: another scene"
+      ]
+    },
+    {
+      "focus": "TODO: week 4 focus, in the language (copy the shape of ../fr or ../it)",
+      "scenes": [
+        "TODO: a scene",
+        "TODO: another scene"
+      ]
+    },
+    {
+      "focus": "TODO: week 5 focus, in the language (copy the shape of ../fr or ../it)",
+      "scenes": [
+        "TODO: a scene",
+        "TODO: another scene"
+      ]
+    },
+    {
+      "focus": "TODO: week 6 focus, in the language (copy the shape of ../fr or ../it)",
+      "scenes": [
+        "TODO: a scene",
+        "TODO: another scene"
+      ]
+    },
+    {
+      "focus": "TODO: week 7 focus, in the language (copy the shape of ../fr or ../it)",
+      "scenes": [
+        "TODO: a scene",
+        "TODO: another scene"
+      ]
+    },
+    {
+      "focus": "TODO: week 8 focus, in the language (copy the shape of ../fr or ../it)",
+      "scenes": [
+        "TODO: a scene",
+        "TODO: another scene"
+      ]
+    },
+    {
+      "focus": "TODO: week 9 focus, in the language (copy the shape of ../fr or ../it)",
+      "scenes": [
+        "TODO: a scene",
+        "TODO: another scene"
+      ]
+    },
+    {
+      "focus": "TODO: week 10 focus, in the language (copy the shape of ../fr or ../it)",
+      "scenes": [
+        "TODO: a scene",
+        "TODO: another scene"
+      ]
+    },
+    {
+      "focus": "TODO: week 11 focus, in the language (copy the shape of ../fr or ../it)",
+      "scenes": [
+        "TODO: a scene",
+        "TODO: another scene"
+      ]
+    },
+    {
+      "focus": "TODO: week 12 focus, in the language (copy the shape of ../fr or ../it)",
+      "scenes": [
+        "TODO: a scene",
+        "TODO: another scene"
+      ]
+    }
+  ],
+  "after_plan_focus": "TODO: native speed, humor, slang (in the language)",
+  "voices": {
+    "voice_a": {
+      "voice_id": "TODO: ElevenLabs voice id",
+      "name": "TODO",
+      "about": "TODO: e.g. woman ~30, casual, from Madrid"
+    },
+    "voice_b": {
+      "voice_id": "TODO: ElevenLabs voice id",
+      "name": "TODO",
+      "about": "TODO: e.g. young man, casual"
+    },
+    "voice_c": {
+      "voice_id": "TODO: ElevenLabs voice id",
+      "name": "TODO",
+      "about": "TODO: e.g. man ~45 (waiter, shopkeeper, driver)"
+    }
+  },
+  "drill_voices": [
+    "TODO: voice id of voice_a",
+    "TODO: voice id of voice_b"
+  ],
+  "partner": {
+    "name": "TODO: the partner's first name",
+    "persona": "TODO: age and city, in the language",
+    "voice_id": "TODO: voice id"
+  }
+}

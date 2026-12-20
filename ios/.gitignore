@@ -1,0 +1,7 @@
+Config.xcconfig
+build/
+*.xcuserstate
+xcuserdata/
+# App Store Connect API key + ids (never commit)
+.keys/
+asc.env

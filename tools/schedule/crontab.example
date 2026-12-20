@@ -1,0 +1,4 @@
+# Makes the daily episode every morning at 6:30 (Linux, or a Mac if you prefer cron to launchd).
+# Replace /PATH/TO/language-coach and /PATH/TO/python3, then add the line with `crontab -e`.
+# cron runs with a short PATH, so the full paths matter. Claude Code must be logged in for the same user.
+30 6 * * * cd /PATH/TO/language-coach && /PATH/TO/python3 tools/daily.py >> tools/schedule/daily.log 2>&1
