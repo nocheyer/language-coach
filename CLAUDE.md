@@ -119,8 +119,10 @@ npm run learner -- <id>     # creates the login; prints a password once
 npm run agent -- <id>       # creates the conversation partner in ElevenLabs; saves its id
 ```
 
-Give the user the password and tell them to change it in the app (Lessons tab). If `npm run agent` fails on the
-voice, the partner's voice probably isn't in their My Voices yet.
+Give the user the password and tell them to change it in the app (Lessons tab). New passwords need 12+ characters.
+Five wrong passwords in a row lock the login (15 minutes, doubling, up to 24 hours).
+`npm run learner -- <id> --reset-password` unlocks it, and `npm run logout-everywhere -- <id>` ends every session.
+If `npm run agent` fails on the voice, the partner's voice probably isn't in their My Voices yet.
 
 ### 7. Deploy to Vercel
 

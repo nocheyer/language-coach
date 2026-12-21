@@ -13,7 +13,8 @@
     "learner": "node --env-file=.env.local scripts/create-learner.mjs",
     "agent": "node --env-file=.env.local scripts/partner-agent.mjs",
     "check": "node --env-file=.env.local scripts/check.mjs",
-    "sessions": "node --env-file=.env.local scripts/sessions.mjs"
+    "sessions": "node --env-file=.env.local scripts/sessions.mjs",
+    "logout-everywhere": "node --env-file=.env.local scripts/logout-everywhere.mjs"
   },
   "dependencies": {
     "@elevenlabs/react": "^1.22.0",

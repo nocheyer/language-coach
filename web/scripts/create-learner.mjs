@@ -1,8 +1,9 @@
 // Creates or updates a learner's login from learners/<id>/learner.json and learners/<id>/profile.md.
 //   npm run learner -- <id>                    create, or update the profile without touching the password
-//   npm run learner -- <id> --reset-password   set a new password
-// The password comes from LEARNER_PASSWORD if set; otherwise a random one is made and shown once. Change it any time in
-// the app (Lessons tab > Change password). Only a PBKDF2 hash is stored, the same format src/lib/auth.ts checks.
+//   npm run learner -- <id> --reset-password   set a new password, unlock the login, log out every device
+// The password comes from LEARNER_PASSWORD if set (12+ characters); otherwise a random one is made and shown once.
+// Change it any time in the app (Lessons tab > Change password). Only a PBKDF2 hash is stored, the same format
+// src/lib/auth.ts checks.
 import { pbkdf2Sync, randomBytes, randomInt } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -34,7 +35,7 @@ const WORDS = ("river cloud lemon piano garden window harbor maple pepper candle
   "forest silver orange pebble lantern island thunder breeze cherry falcon velvet canyon").split(" ");
 const generated = !process.env.LEARNER_PASSWORD;
 const password = process.env.LEARNER_PASSWORD || `${[0, 1, 2].map(() => WORDS[randomInt(WORDS.length)]).join("-")}-${randomInt(100, 1000)}`;
-if (password.length < 8) die("LEARNER_PASSWORD must be at least 8 characters.");
+if (password.length < 12) die("LEARNER_PASSWORD must be at least 12 characters (the same rule as src/lib/auth.ts PASSWORD_MIN).");
 
 const sql = neon(process.env.DATABASE_URL);
 // The program start date drives the week plan in the app and the episode brief. Fix it in learner.json the first time.
@@ -57,7 +58,10 @@ if (isNew) {
   await sql`update learners set name = ${values.name}, language = ${values.language}, native_language = ${values.native},
             level = ${values.level}, partner_name = ${partner}, agent_id = coalesce(${values.agent}, agent_id),
             program_start = ${values.start}, profile = ${profile} where id = ${id}`;
-  if (reset) await sql`update learners set password_hash = ${hash(password)} where id = ${id}`;
+  if (reset) {
+    await sql`update learners set password_hash = ${hash(password)}, session_version = session_version + 1,
+              failed_logins = 0, locked_until = null where id = ${id}`;
+  }
 }
 await sql`insert into kv (learner, k, v) values (${id}, 'level', ${JSON.stringify(values.level)}::jsonb) on conflict (learner, k) do nothing`;
 

@@ -1,11 +1,18 @@
 import { NextRequest } from "next/server";
 
-// Each learner has their own login. The browser gets a signed httpOnly cookie naming the learner; the tools on your
-// computer use `Authorization: Bearer $COACH_API_KEY` plus `?learner=<id>`. Passwords are PBKDF2-SHA256 hashes in
-// `learners`. Web Crypto throughout so the same code runs in the proxy.
+// Each learner has their own login. The browser gets a signed httpOnly cookie naming the learner and their session
+// version; the tools on your computer use `Authorization: Bearer $COACH_API_KEY` plus `?learner=<id>`. Passwords are
+// PBKDF2-SHA256 hashes in `learners`. Web Crypto throughout so the same code runs in the proxy.
+//
+// Ending sessions: learners.session_version is inside every token. Changing the password or running
+// `npm run logout-everywhere -- <id>` bumps it, and every older token stops working. The proxy only checks the
+// signature and expiry (no database call per page view); the version is checked against the database by
+// currentLearner() (pages) and apiLearner() (API routes) in lib/learner.ts, which load the learner row anyway.
 
 export const SESSION_COOKIE = "coach_session";
-export const SESSION_MAX_AGE_S = 60 * 60 * 24 * 180;
+export const SESSION_MAX_AGE_S = 60 * 60 * 24 * 30;
+/** Minimum length for any new password (create-learner, password reset, password change). */
+export const PASSWORD_MIN = 12;
 const ID_RE = /^[a-z][a-z0-9_-]{1,30}$/;
 const enc = new TextEncoder();
 
@@ -24,20 +31,23 @@ export function safeEqual(a: string, b: string) {
   return d === 0;
 }
 
-/** `<learner>.<expiresMs>.<hmac>`: the learner id is inside the signed payload, so it can't be edited. */
-export async function createSessionToken(learner: string) {
-  const payload = `${learner}.${Date.now() + SESSION_MAX_AGE_S * 1000}`;
+/** `<learner>.<sessionVersion>.<expiresMs>.<hmac>`: id and version are inside the signed payload, so they can't be edited. */
+export async function createSessionToken(learner: string, version: number) {
+  const payload = `${learner}.${version}.${Date.now() + SESSION_MAX_AGE_S * 1000}`;
   return `${payload}.${await hmacHex(payload)}`;
 }
 
-/** The learner a valid token names, or null. */
-export async function verifySessionToken(token: string | undefined): Promise<string | null> {
+export type SessionClaim = { id: string; version: number };
+
+/** Who a correctly signed, unexpired token names. Signature and expiry only: callers that read learner data must also
+ *  compare `version` with learners.session_version (lib/learner.ts does). */
+export async function verifySessionToken(token: string | undefined): Promise<SessionClaim | null> {
   if (!token) return null;
   const parts = token.split(".");
-  if (parts.length !== 3) return null;
-  const [learner, exp, sig] = parts;
-  if (!ID_RE.test(learner) || !(Number(exp) > Date.now())) return null;
-  return safeEqual(sig, await hmacHex(`${learner}.${exp}`)) ? learner : null;
+  if (parts.length !== 4) return null;
+  const [learner, version, exp, sig] = parts;
+  if (!ID_RE.test(learner) || !/^\d{1,9}$/.test(version) || !(Number(exp) > Date.now())) return null;
+  return safeEqual(sig, await hmacHex(`${learner}.${version}.${exp}`)) ? { id: learner, version: Number(version) } : null;
 }
 
 function b64(buf: ArrayBuffer | Uint8Array) {
@@ -65,14 +75,15 @@ export async function verifyPassword(password: string, stored: string) {
   return safeEqual(b64(await pbkdf2(password, unb64(salt), Number(it))), hash);
 }
 
-/** API routes: the learner this request acts for, or null. Bearer requests pick the learner with ?learner=. */
-export async function requestLearner(req: NextRequest): Promise<string | null> {
+/** Who a request claims to act for: a session cookie (with its version, still to be checked against the database by
+ *  apiLearner), or the tools' bearer key plus ?learner= (version null: the key itself is the credential). */
+export async function requestClaim(req: NextRequest): Promise<{ id: string; version: number | null } | null> {
   const auth = req.headers.get("authorization");
   const key = process.env.COACH_API_KEY;
   if (auth?.startsWith("Bearer ")) {
     if (!key || !safeEqual(auth.slice(7), key)) return null;
     const l = req.nextUrl.searchParams.get("learner") ?? "";
-    return ID_RE.test(l) ? l : null;
+    return ID_RE.test(l) ? { id: l, version: null } : null;
   }
   return verifySessionToken(req.cookies.get(SESSION_COOKIE)?.value);
 }
@@ -84,5 +95,5 @@ export function unauthorized() {
 /** The tools' routes (/api/sync/*): bearer key only (a browser session can't call them). Returns the ?learner= id. */
 export async function toolsLearner(req: NextRequest): Promise<string | null> {
   if (!req.headers.get("authorization")?.startsWith("Bearer ")) return null;
-  return requestLearner(req);
+  return (await requestClaim(req))?.id ?? null;
 }

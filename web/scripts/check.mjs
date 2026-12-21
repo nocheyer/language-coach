@@ -23,10 +23,17 @@ const post = (path, body, opts = {}) =>
 check("login page loads", (await get("/login")).status === 200);
 const home = await get("/");
 check("pages need a login (redirect to /login)", [302, 307, 308].includes(home.status) && (home.headers.get("location") ?? "").includes("/login"));
+// A wrong password counts toward the learner's lockout (5 in a row locks the login), so the real learner is only used
+// here when LEARNER_PASSWORD is set: the successful login further down resets the count.
+const probe = process.env.LEARNER_PASSWORD ? id : "nobody-here";
 let t0 = Date.now();
-check("wrong password refused, with a delay", (await post("/api/auth/login", { name: id, password: "wrong-password-123" })).status === 401 && Date.now() - t0 > 600);
-check("unknown name refused", (await post("/api/auth/login", { name: "nobody-here", password: "x" })).status === 401);
-const forged = await get("/", { headers: { cookie: `coach_session=${id}.${Date.now() + 86400000}.${"0".repeat(64)}` } });
+const wrong = await post("/api/auth/login", { name: probe, password: "wrong-password-123" });
+check("wrong password refused, with a delay", wrong.status === 401 && Date.now() - t0 > 900);
+const wrongBody = await wrong.text();
+t0 = Date.now();
+const unknown = await post("/api/auth/login", { name: "nobody-here-either", password: "x" });
+check("unknown name refused the same way (same status, text and delay)", unknown.status === 401 && (await unknown.text()) === wrongBody && Date.now() - t0 > 900);
+const forged = await get("/", { headers: { cookie: `coach_session=${id}.1.${Date.now() + 86400000}.${"0".repeat(64)}` } });
 check("forged session cookie sent to login", [302, 307, 308].includes(forged.status));
 check("no login, no audio (401)", (await get(`/api/media?p=${encodeURIComponent(id + "/episodes/x.mp3")}`)).status === 401);
 check("wrong tools key refused (401)", (await get(`/api/sync/cards?learner=${id}`, { headers: { authorization: "Bearer nope" } })).status === 401);
@@ -55,6 +62,9 @@ if (sql) {
   check("learner exists in the database", !!l);
   const bad = await sql`select count(*)::int as n from learners where password_hash not like 'pbkdf2$%'`;
   check("passwords stored as PBKDF2 hashes only", bad[0].n === 0);
+  const cols = await sql`select count(*)::int as n from information_schema.columns
+    where table_name = 'learners' and column_name in ('failed_logins', 'locked_until', 'session_version')`;
+  check("login lockout and session version columns exist (npm run db:setup)", cols[0].n === 3);
   if (l?.agent_id && process.env.ELEVENLABS_API_KEY) {
     const a = await fetch(`https://api.elevenlabs.io/v1/convai/agents/${encodeURIComponent(l.agent_id)}`, { headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY } });
     const aj = await a.json().catch(() => ({}));

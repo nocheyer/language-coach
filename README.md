@@ -119,6 +119,20 @@ Run these from the repository folder. `CLAUDE.md` has the detail behind each ste
 - Gemini receives your memo audio and call transcripts so it can review them.
 - `npm run check` tests the logins, the privacy between learners and the private storage on your live site.
 
+## Security
+
+- **Lockout.** After 5 wrong passwords in a row, a login is locked for 15 minutes. Each further wrong password
+  doubles the lock, up to 24 hours. A correct password resets the count. The app gives the same answer, after the same
+  short wait, for an unknown name, a wrong password and a locked login, so it never reveals which names exist.
+- **Locked out yourself?** Wait it out, or from `web/` run `npm run learner -- <id> --reset-password`. That sets a new
+  password, unlocks the login and logs out every device.
+- **Passwords** must be at least 12 characters.
+- **Sessions last 30 days,** then you log in again.
+- **Log a learner out everywhere** (a lost phone, a shared computer): from `web/`, `npm run logout-everywhere -- <id>`.
+  Changing the password in the app (Lessons tab) also logs out every other device.
+- **Log everyone out at once:** change `SESSION_SECRET` in Vercel (and in `web/.env.local`) and redeploy. Every
+  existing session stops working.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

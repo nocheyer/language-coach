@@ -17,6 +17,11 @@ create table if not exists learners (
   created_at timestamptz not null default now()
 );
 
+-- Login security. Added with alter so running this file again also upgrades an existing database.
+alter table learners add column if not exists failed_logins int not null default 0;     -- wrong passwords in a row
+alter table learners add column if not exists locked_until timestamptz;                -- no logins before this time
+alter table learners add column if not exists session_version int not null default 1;  -- bump it to end every session
+
 create table if not exists cards (
   learner text not null references learners(id) on delete cascade,
   id text not null,                          -- c0001, c0002...

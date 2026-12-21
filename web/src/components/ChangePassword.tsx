@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+const MIN = 12; // keep in step with PASSWORD_MIN in lib/auth.ts
+
 export default function ChangePassword() {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("");
@@ -17,7 +19,7 @@ export default function ChangePassword() {
     const j = await r.json().catch(() => ({}));
     setBusy(false);
     if (r.ok) {
-      setMsg({ ok: true, text: "Password changed." });
+      setMsg({ ok: true, text: "Password changed. Other devices are logged out." });
       setCurrent("");
       setNext("");
     } else setMsg({ ok: false, text: j.error ?? "Couldn't change it." });
@@ -30,9 +32,9 @@ export default function ChangePassword() {
   return (
     <form onSubmit={submit} className="space-y-2 rounded-2xl bg-zinc-900 p-4">
       <input type="password" autoComplete="current-password" placeholder="Current password" value={current} onChange={(e) => setCurrent(e.target.value)} className={input} />
-      <input type="password" autoComplete="new-password" placeholder="New password (8+ characters)" value={next} onChange={(e) => setNext(e.target.value)} className={input} />
+      <input type="password" autoComplete="new-password" placeholder={`New password (${MIN}+ characters)`} value={next} onChange={(e) => setNext(e.target.value)} className={input} />
       {msg && <p className={`text-sm ${msg.ok ? "text-green-300" : "text-red-300"}`}>{msg.text}</p>}
-      <button disabled={busy || !current || next.length < 8} className="w-full rounded-xl bg-blue-600 py-2.5 text-sm font-medium text-white disabled:opacity-50">
+      <button disabled={busy || !current || next.length < MIN} className="w-full rounded-xl bg-blue-600 py-2.5 text-sm font-medium text-white disabled:opacity-50">
         {busy ? "…" : "Save new password"}
       </button>
     </form>
